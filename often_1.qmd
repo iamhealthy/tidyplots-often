@@ -630,9 +630,30 @@ p2 <- do.call(
     x = rlang::sym("group"),
     y = rlang::sym("score"),
     color = rlang::sym("dose")
-  ))
+  )
+)
 
-patchwork::wrap_plots(p1, p2, ncol = 2)
+p3 <- do.call(
+  what = ftidyplot,
+  args = list(
+    df = study,
+    x = as.name("group"),
+    y = as.name("score"),
+    color = as.name("dose")
+  )
+)
+
+p4 <- do.call(
+  what = ftidyplot,
+  args = list(
+    df = study,
+    x = as.symbol("group"),
+    y = as.symbol("score"),
+    color = as.symbol("dose")
+  )
+)
+
+patchwork::wrap_plots(p1, p2, p3, p4, ncol = 2)
 ```
 
 Date: 2026-12-07
