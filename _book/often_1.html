@@ -353,6 +353,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#add-percent-annotation" id="toc-add-percent-annotation" class="nav-link" data-scroll-target="#add-percent-annotation"><span class="header-section-number">1.9</span> Add percent annotation</a></li>
   <li><a href="#display-empty-levels" id="toc-display-empty-levels" class="nav-link" data-scroll-target="#display-empty-levels"><span class="header-section-number">1.10</span> Display empty levels</a></li>
   <li><a href="#how-long-does-my-junior-high-school-daughter-sleep-on-weekdays" id="toc-how-long-does-my-junior-high-school-daughter-sleep-on-weekdays" class="nav-link" data-scroll-target="#how-long-does-my-junior-high-school-daughter-sleep-on-weekdays"><span class="header-section-number">1.11</span> How long does my junior high school daughter sleep on weekdays?</a></li>
+  <li><a href="#do.call-for-tidyplots" id="toc-do.call-for-tidyplots" class="nav-link" data-scroll-target="#do.call-for-tidyplots"><span class="header-section-number">1.12</span> <code>do.call()</code> for tidyplots</a></li>
   </ul>
 </nav>
     </div>
@@ -501,7 +502,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
     plot
 }
-&lt;bytecode: 0x000001cabf99a698&gt;
+&lt;bytecode: 0x000001e0d17baa50&gt;
 &lt;environment: namespace:tidyplots&gt;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span>faithfuld <span class="sc">|&gt;</span> </span>
@@ -564,7 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   &lt;ord&gt;             &lt;dbl&gt;
 1 Chengcheng county  6756
 2 Yangling town      2129
-3 Shanghai           7032</code></pre>
+3 Shanghai           7062</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> </span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> places, <span class="at">y =</span> days, <span class="at">color =</span> places) <span class="sc">|&gt;</span> </span>
@@ -816,7 +817,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> </span>
 <span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  readr<span class="sc">::</span><span class="fu">write_rds</span>(<span class="st">"data/cell_detections.rds"</span>)</span>
 <span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> </span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  readr<span class="sc">::</span><span class="fu">write_csv</span>(<span class="st">"data/cell_detections.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  readr<span class="sc">::</span><span class="fu">write_csv</span>(<span class="st">"data/cell_detections.csv"</span>)</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> </span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">save</span>(<span class="at">file =</span> <span class="st">"data/cell_detections.rda"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Date: 2026-11-25</p>
 </section>
@@ -1222,7 +1225,7 @@ Adding another scale for x, which will replace the existing scale.</code></pre>
 <pre><code># A tibble: 1 × 5
   sleep_at            get_up_at           seconds              hours            
   &lt;dttm&gt;              &lt;dttm&gt;              &lt;Duration&gt;           &lt;Duration&gt;       
-1 2026-11-25 23:30:00 2026-11-26 06:50:00 26400s (~7.33 hours) 7.33333333333333s
+1 2026-12-07 23:30:00 2026-12-08 06:50:00 26400s (~7.33 hours) 7.33333333333333s
 # ℹ 1 more variable: sleep_duration &lt;chr&gt;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> </span>
@@ -1241,6 +1244,50 @@ Adding another scale for x, which will replace the existing scale.</code></pre>
 </div>
 <p>Sleeping at 23:30 does not mean finishing homework at that time. It simply means that the student (grade 9) might be used to going to bed at that time.</p>
 <p>Date: 2026-11-22</p>
+</section>
+<section id="do.call-for-tidyplots" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="do.call-for-tidyplots"><span class="header-section-number">1.12</span> <code>do.call()</code> for tidyplots</h2>
+<p>On 2026-11-18, there is a bug fix in <code>NEWS.md</code> of tidyplots:</p>
+<blockquote class="blockquote">
+<p>tidyplots functions can now be called via <code>do.call()</code>.</p>
+</blockquote>
+<p>So I learn and test it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyplots)</span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> study <span class="sc">|&gt;</span> </span>
+<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> group, <span class="at">y =</span> score, <span class="at">color =</span> dose) <span class="sc">|&gt;</span> </span>
+<span id="cb96-5"><a href="#cb96-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_boxplot</span>(<span class="at">show_outliers =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb96-6"><a href="#cb96-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points_beeswarm</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb96-7"><a href="#cb96-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_title</span>(<span class="at">title =</span> <span class="st">"p1: via normal approach"</span>)</span>
+<span id="cb96-8"><a href="#cb96-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-9"><a href="#cb96-9" aria-hidden="true" tabindex="-1"></a>ftidyplot <span class="ot">&lt;-</span> <span class="cf">function</span>(df, x, y, color) {</span>
+<span id="cb96-10"><a href="#cb96-10" aria-hidden="true" tabindex="-1"></a>  df <span class="sc">|&gt;</span> </span>
+<span id="cb96-11"><a href="#cb96-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tidyplot</span>(<span class="at">x =</span> {{ x }}, <span class="at">y =</span> {{ y }}, <span class="at">color =</span> {{ color }}) <span class="sc">|&gt;</span> </span>
+<span id="cb96-12"><a href="#cb96-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_boxplot</span>(<span class="at">show_outliers =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb96-13"><a href="#cb96-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_data_points_beeswarm</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb96-14"><a href="#cb96-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_title</span>(<span class="at">title =</span> <span class="st">"p2: via 'do.call()'"</span>)</span>
+<span id="cb96-15"><a href="#cb96-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb96-16"><a href="#cb96-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-17"><a href="#cb96-17" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">do.call</span>(</span>
+<span id="cb96-18"><a href="#cb96-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">what =</span> ftidyplot, </span>
+<span id="cb96-19"><a href="#cb96-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">args =</span> <span class="fu">list</span>(</span>
+<span id="cb96-20"><a href="#cb96-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">df =</span> study, </span>
+<span id="cb96-21"><a href="#cb96-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> rlang<span class="sc">::</span><span class="fu">sym</span>(<span class="st">"group"</span>),</span>
+<span id="cb96-22"><a href="#cb96-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> rlang<span class="sc">::</span><span class="fu">sym</span>(<span class="st">"score"</span>),</span>
+<span id="cb96-23"><a href="#cb96-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> rlang<span class="sc">::</span><span class="fu">sym</span>(<span class="st">"dose"</span>)</span>
+<span id="cb96-24"><a href="#cb96-24" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb96-25"><a href="#cb96-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-26"><a href="#cb96-26" aria-hidden="true" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="often_1_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Date: 2026-12-07</p>
 
 
 </section>

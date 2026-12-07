@@ -305,6 +305,8 @@ df |>
   readr::write_rds("data/cell_detections.rds")
 df |> 
   readr::write_csv("data/cell_detections.csv")
+df |> 
+  save(file = "data/cell_detections.rda")
 ```
 
 Date: 2026-11-25
@@ -595,3 +597,42 @@ df |>
 Sleeping at 23:30 does not mean finishing homework at that time. It simply means that the student (grade 9) might be used to going to bed at that time.
 
 Date: 2026-11-22
+
+## `do.call()` for tidyplots
+
+On 2026-11-18, there is a bug fix in `NEWS.md` of tidyplots:
+
+> tidyplots functions can now be called via `do.call()`.
+
+So I learn and test it.
+
+```{r}
+library(tidyplots)
+
+p1 <- study |> 
+  tidyplot(x = group, y = score, color = dose) |> 
+  add_boxplot(show_outliers = FALSE) |> 
+  add_data_points_beeswarm() |> 
+  add_title(title = "p1: via normal approach")
+
+ftidyplot <- function(df, x, y, color) {
+  df |> 
+    tidyplot(x = {{ x }}, y = {{ y }}, color = {{ color }}) |> 
+    add_boxplot(show_outliers = FALSE) |> 
+    add_data_points_beeswarm() |> 
+    add_title(title = "p2: via 'do.call()'")
+}
+
+p2 <- do.call(
+  what = ftidyplot, 
+  args = list(
+    df = study, 
+    x = rlang::sym("group"),
+    y = rlang::sym("score"),
+    color = rlang::sym("dose")
+  ))
+
+patchwork::wrap_plots(p1, p2, ncol = 2)
+```
+
+Date: 2026-12-07
