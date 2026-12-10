@@ -657,3 +657,38 @@ patchwork::wrap_plots(p1, p2, p3, p4, ncol = 2)
 ```
 
 Date: 2026-12-07
+
+## Integrate `integrate()` to `tidyplots`
+
+```{r}
+library(tidyplots)
+
+# Generate a putative df
+df <- tibble::tibble(
+  x = seq.int(-5, 5, by = 0.05),
+  y = dnorm(x)
+)
+
+# Calculate the proportion larger than 1.5
+prop <- integrate(
+  f = dnorm,
+  lower = 1.5,
+  upper = Inf)[[1]] |> 
+  scales::number(
+    scale = 100, # * 100
+    accuracy = 0.1,
+    suffix = "%")
+prop
+
+# Plot
+df |> 
+  tidyplot(x = x, y = y) |> 
+  add_line() |> 
+  add_area(data = filter_rows(x >= 1.5)) |> 
+  add_annotation_text(
+    text = prop,
+    x = 3,
+    y = 0.05)
+```
+
+Date: 2026-12-10
