@@ -692,3 +692,71 @@ df |>
 ```
 
 Date: 2026-12-10
+
+## Dual Y axis
+
+It seems the authors of [this cell paper](https://www.cell.com/cell/fulltext/S0092-8674(26)01337-1) generated dual Y axis using `tidyplots`.
+
+I never thought of dual Y axis plot using R, so I did bing (microsoft) search, and found <https://r-graph-gallery.com/line-chart-dual-Y-axis-ggplot2.html>, and then tried to generate dual Y axis plot using `tidyplots` for practicing.
+
+```{r}
+library(tidyplots)
+library(ggplot2)
+
+p1 <- study |> 
+  dplyr::filter(group == "placebo") |> 
+  tidyplot(x = participant, y = score) |> 
+  add_line(color = "#bb5566") |> 
+  add_data_points(color = "#bb5566") |> 
+  themetidyxy::theme_tidyplot_xy() |> 
+  add_title(title = "p1")
+
+p2 <- study |> 
+  dplyr::filter(group == "placebo") |> 
+  tidyplot(x = participant, y = age) |> 
+  add_line(color = "#004488") |> 
+  add_data_points(color = "#004488") |> 
+  themetidyxy::theme_tidyplot_xy() |> 
+  add_title(title = "p2")
+
+score_max <- max(study$score[study$group == "placebo"])
+age_max <- max(study$age[study$group == "placebo"])
+score_max
+age_max
+
+# Value used to transform the data here
+coeff <- ceiling(age_max / score_max)
+coeff
+
+p3 <- study |> 
+  dplyr::filter(group == "placebo") |> 
+  tidyplot(x = participant) |> 
+  add_data_points( # or use add(geom_point())
+    mapping = aes(y = score), 
+    color = "#bb5566") |> 
+  add(geom_line(
+    aes(y = score, group = 1), 
+    linewidth = 0.25, 
+    color = "#bb5566")) |> 
+  add_data_points( # or use add(geom_point())
+    mapping = aes(y = age / coeff), 
+    color = "#004488") |> 
+  add(geom_line(
+    aes(y = age / coeff, group = 1), 
+    linewidth = 0.25,
+    color = "#004488")) |> 
+  add(scale_y_continuous(sec.axis = sec_axis(
+    transform = ~. * coeff, 
+    name = "age"))) |> 
+  add_title(title = "p3: dual Y axises") |> 
+  themetidyxy::theme_tidyplot_xy() |> 
+  adjust_theme_details(
+    axis.text.y.left = element_text(color = "#bb5566"),
+    axis.text.y.right = element_text(color = "#004488"),
+    axis.title.y.left = element_text(color = "#bb5566"),
+    axis.title.y.right = element_text(color = "#004488"))
+
+patchwork::wrap_plots(p1, p2, p3)
+```
+
+Date: 2026-12-23
