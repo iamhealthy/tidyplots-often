@@ -756,7 +756,7 @@ p3 <- study |>
     axis.title.y.left = element_text(color = "#bb5566"),
     axis.title.y.right = element_text(color = "#004488"))
 
-patchwork::wrap_plots(p1, p2, p3)
+patchwork::wrap_plots(p1, p2, p3, ncol = 2)
 ```
 
 Date: 2026-12-23
